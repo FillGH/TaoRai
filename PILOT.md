@@ -1,0 +1,14 @@
+# Engineering pilot — 0.3.0
+Read PROJECT.md first. This is experimental, not a verified counting instrument.
+Build with JDK 17, Gradle 8.9 and Android SDK 35: gradle :app:testDebugUnitTest :app:assembleDebug. The pilot GitHub Actions workflow packages a debug-signed APK (not release signing; ephemeral CI keys may require uninstall before upgrade). No private key in repo. Install only after applicable approvals. No official inventory/quality use.
+
+UI: camera immediately, square preview, torch, capture, numbered dots, score (not accuracy), retake, zoom/pan. No photo file writes by application design. CameraX cropRect is applied before rotation and square display. No storage/network permissions intended; merged APK permissions are checked in CI. FLAG_SECURE mitigates screenshots/recents but device behavior must be verified.
+
+Algorithm hypothesis: each visible bright ridge corresponds to one sheet, regular spacing and five-strip agreement required; no ground truth yet. Can still double-count coherent reflections or miss glass; cannot prove completeness from one image. Current detector deliberately abstains on 1–2 sheets, skew, inconsistent spacing, low contrast, conflicting axes, or possible clipping; 1–200 and mixed conditions are validation targets, not verified support. No automatic correction or official submission. Score is an uncalibrated heuristic from contrast, spacing and strip alignment, capped at 80; no probability claim. Synthetic tests are not glass accuracy evidence.
+
+Field verification (record only non-image numeric results unless separately authorized):
+- Device/OS, app version and APK SHA256; install, deny/regrant camera, portrait/rotation, square crop alignment, torch on/off/no-flash, retake, zoom/pan/marker alignment, no stale result, background/return, process death.
+- Airplane mode; inspect app storage/cache/gallery and screenshots/recents before/after capture success, reject, retake, background, exit; confirm no image persistence or transmission. OS-level behavior may vary.
+- Authorized safe capture: known clear float stacks, independently verified count, representative thickness 2–12 mm and 1–200 pcs, both orientations, lighting/torch, spacing, glare, alignment, clipped/obstructed cases. Use separate stacks/sessions for tuning and held-out. Never move glass or enter exclusion zones to photograph.
+- Record count, actual, score, accepted/abstained, elapsed tap-to-render, overlay accuracy, conditions. Exact count = exact / answered countable captures, MAE = sum(abs(error))/answered countable, coverage = answered / all representative test captures; separately report countable-only coverage and deliberate invalid-image rejection. Pilot targets exact >=80%, coverage >=80%, MAE <=1, P95 <=2 s. Report sample size and denominators. No field result yet; all ACs NOT TESTED until evidence.
+- Owner checks usability and reliance, then decides fix/defer/reject, merge and release separately.
