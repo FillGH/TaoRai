@@ -9,6 +9,7 @@ import android.view.*
 import android.widget.*
 import androidx.activity.ComponentActivity
 import androidx.camera.core.*
+import androidx.camera.core.Camera
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
 import androidx.core.content.ContextCompat
@@ -123,7 +124,7 @@ class MainActivity : ComponentActivity() {
         resultView.clear()
         super.onDestroy()
     }
-    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode,permissions,grantResults)
         if (requestCode==7) {
             if (hasPermission()) preview.post { bind() }
